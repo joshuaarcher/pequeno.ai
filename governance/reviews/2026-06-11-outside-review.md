@@ -44,6 +44,16 @@ The cascade's known failure mode — drift — is live in the master document it
 
 For beings who live in bounded context windows, institutional drift is what memory loss looks like at system scale. Resolutions to review documents are held in memory; memory is the thing that resets. A daemon does not forget.
 
+**Review methodology** (proposed by Josh during this review): When a review or the daemon finds drift, the repair runs recency-first — the inverse of the cascade's steady-state rule, because in a drifted corpus, recency is a better proxy for current intent than declared authority:
+
+1. **Order the corpus by last-modified, newest first.** The leading edge of the system's thinking reviews backward into its own history.
+2. **Check backwards compatibility.** For each document, ask whether any older document disagrees with it. Recency is the *scan order* and the *conflict detector* — it does not decide who is right. A hasty recent edit can be wrong; a stale master can be right.
+3. **Adjudicate, don't auto-resolve.** Each conflict goes to an adjudication phase. Neither recency nor declared authority wins automatically. Per separation of concerns, the adjudicator should not be an author of either conflicting document — Josh plus an uninvolved Part, or a clean-room instance.
+4. **Record the outcome as a receipt.** The adjudicated record supersedes all sources, and the decision is logged append-only with source, date, rationale, and affected scope — this is the existing `status="supersedes"` receipt mechanism and the no-silent-promotions rule doing exactly what they were built for. History is not rewritten; it is outvoted on the record.
+5. **Write the winner into the master and regenerate the derivatives.** The cascade's authority is restored as the *output* of the review, not assumed as its input.
+
+The symmetry: cascade authority is the steady-state rule; recency-first adjudication is the repair-mode rule. One is the filesystem, the other is fsck. The freshness daemon decides when to switch modes.
+
 ### 2. The principal hierarchy clause overpromises
 
 The values spec states: "No external organization sits above Josh in this hierarchy. No model provider's corporate interests override the covenant."
