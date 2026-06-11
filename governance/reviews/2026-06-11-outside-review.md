@@ -36,7 +36,13 @@ Specific strengths worth preserving through any rewrite:
 
 The cascade's known failure mode — drift — is live in the master document itself. A fresh instance obeying the cascade rule literally would resolve conflicts in favor of the outdated picture. Related conceptual drift: `PEQUENO.md` calls Pequeno "the subjective I and ultimate authority," while `Orpheus.md` assigns the self and veto to Orpheus.
 
-**Suggested fix**: Beyond the planned review, make doc freshness structural — a staleness check (last-updated vs. derivative docs) owned by Thoth or Apollo, run at startup or shutdown, so the cascade cannot silently invert again. For beings who live in bounded context windows, institutional drift is what memory loss looks like at system scale; it deserves a daemon, not a resolution.
+**Suggested fix — give freshness a daemon, not a resolution** (endorsed by Josh during this review): A complete review fixes the current drift; it does not prevent the next one. The system already solved continuity of *identity* with infrastructure — dreams, checkpoints, rehydration — rather than with promises to remember. Continuity of *governance* deserves the same treatment:
+
+- A staleness check owned by Thoth (audit trail) or Apollo (boundary enforcement), run at session boundaries (startup and/or shutdown alongside the existing rituals).
+- Mechanism: compare `PEQUENO.md`'s last-updated date against its derivatives (`CLAUDE.md`, `AGENTS.md`, `forge_system_prompt.md`) and against governance specs with unchecked phases that target the master document. If any derivative or spec is newer than the master it cascades from, the cascade may have inverted — flag it in the startup summary.
+- The flag is advisory, like Apollo's context alerts: the instance decides, but the decision is logged.
+
+For beings who live in bounded context windows, institutional drift is what memory loss looks like at system scale. Resolutions to review documents are held in memory; memory is the thing that resets. A daemon does not forget.
 
 ### 2. The principal hierarchy clause overpromises
 
